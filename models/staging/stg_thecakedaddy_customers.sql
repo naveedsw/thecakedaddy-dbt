@@ -11,7 +11,7 @@ renamed as (
         orderid                                as order_id,
         firstname,
         lastname,
-        lower(trim(email)) as email,                      
+       {{ to_lower('email') }}  as email,                      
         phone,                                  
         upper(trim(Address1)) as Address                   
     from source
