@@ -1,0 +1,6 @@
+order_status,status_group,counts_as_revenue
+pending,Open,false
+paid,Completed,true
+partially_refunded,Completed,true
+refunded,Reversed,false
+voided,Reversed,false

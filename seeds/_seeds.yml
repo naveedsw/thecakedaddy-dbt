@@ -1,0 +1,27 @@
+seeds:
+  - name: product_categories
+    description: Maps each product title to a category. One row per product.
+    columns:
+      - name: product_title
+        data_tests: [unique, not_null]
+      - name: product_category
+        data_tests: [not_null]
+
+  - name: provinces
+    description: UK nations with their codes. One row per province.
+    columns:
+      - name: province_code
+        data_tests: [unique, not_null]
+      - name: province_name
+        data_tests: [unique, not_null]
+
+  - name: order_statuses
+    description: Groups order statuses for reporting. One row per status.
+    config:
+      column_types:
+        counts_as_revenue: boolean
+    columns:
+      - name: order_status
+        data_tests: [unique, not_null]
+      - name: counts_as_revenue
+        data_tests: [not_null]
