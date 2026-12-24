@@ -1,0 +1,21 @@
+models:
+  - name: stg_thecakedaddy_customers
+    description: Customers, cleaned. One row per customer.
+    columns:
+      - name: email
+        data_tests: [not_null]
+      - name: phone
+        data_tests: [not_null]
+
+  - name: stg_thecakedaddy_orders
+    description: Orders, cleaned. One row per order.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: Name
+        data_tests: [unique, not_null]
+      - name: order_date_at
+        data_tests: [not_null]
+
+  - name: stg_thecakedaddy_lineitems
+    description: Order lines. One row per product line in an order.
