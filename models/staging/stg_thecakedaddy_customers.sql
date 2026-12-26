@@ -13,7 +13,8 @@ renamed as (
         lastname,
        {{ to_lower('email') }}  as email,                      
         phone,                                  
-        upper(trim(Address1)) as Address                   
+        upper(trim(Address1)) as Address  ,
+        province                 
     from source
 
 )
