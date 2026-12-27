@@ -1,0 +1,48 @@
+models:
+  - name: dim_customers
+    description: One row per customer (identified by email), with province and order history.
+    data_tests:
+      # the first order can never be after the most recent one
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "first_order_date <= most_recent_order_date"
+          config:
+            where: "number_of_orders > 0"
+    columns:
+      - name: email
+        description: Customer email in lower case. Identifies the customer.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: ID from the customer's latest row in the raw table.
+        data_tests: [not_null]
+      - name: province_name
+        description: Province name from the seed, or the raw value if there is no match.
+      - name: province_code
+        description: Province code from the seed. Empty if the province is not in the seed.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('provinces')
+                field: province_code
+          - not_null:
+              config:
+                severity: warn
+      - name: number_of_orders
+        description: How many orders the customer has placed.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: lifetime_value
+        description: Total value of items across all the customer's orders.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: customer_type
+        description: repeat (2 or more orders), one-time (1 order) or no orders.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['repeat', 'one-time', 'no orders']
