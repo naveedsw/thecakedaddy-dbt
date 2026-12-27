@@ -6,10 +6,20 @@ models:
       - dbt_utils.expression_is_true:
           arguments:
             expression: "celebration_cakes_amount <= items_amount"
+
+    # --- Semantic Layer ---
+    semantic_model:
+      enabled: true
+      name: orders
+    agg_time_dimension: ordered_at
+
     columns:
       - name: order_id
         description: Unique ID of the order.
         data_tests: [unique, not_null]
+        entity:
+          type: primary
+          name: order
       - name: order_name
         description: Order number shown to the customer.
         data_tests: [unique, not_null]
@@ -29,9 +39,15 @@ models:
               arguments:
                 to: ref('dim_customers')
                 field: email
+        entity:
+          type: foreign
+          name: customer
       - name: ordered_at
         description: Date and time the order was placed.
         data_tests: [not_null]
+        granularity: day
+        dimension:
+          type: time
       - name: updated_date
         description: Date the order was last changed. Used by the incremental filter.
         data_tests: [not_null]
@@ -47,3 +63,37 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
+      - name: celebration_cakes_amount
+        description: Value of the celebration cakes in the order.
+
+    metrics:
+      - name: revenue
+        label: Revenue
+        description: Sum of item values, before shipping, discounts or tax. Includes all orders.
+        type: simple
+        agg: sum
+        expr: items_amount
+      - name: order_count
+        label: Orders
+        description: Number of orders.
+        type: simple
+        agg: sum
+        expr: 1
+      - name: items_sold
+        label: Items sold
+        description: Total number of items sold.
+        type: simple
+        agg: sum
+        expr: item_quantity
+      - name: celebration_cake_revenue
+        label: Celebration cake revenue
+        description: Sum of celebration cake values.
+        type: simple
+        agg: sum
+        expr: celebration_cakes_amount
+      - name: average_order_value
+        label: Average order value
+        description: Revenue divided by number of orders.
+        type: ratio
+        numerator: revenue
+        denominator: order_count
