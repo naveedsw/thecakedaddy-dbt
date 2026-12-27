@@ -1,6 +1,6 @@
-# Northvale analytics (dbt + Databricks)
+# thecakedaddy analytics (dbt + Databricks)
 
-A small, complete dbt project for a simulated online shop, Northvale.
+A small, complete dbt project for a simulated online shop, thecakedaddy.
 Built in the dbt platform (Studio IDE) on Databricks, one branch and one pull request per step.
 
 ## Features used
