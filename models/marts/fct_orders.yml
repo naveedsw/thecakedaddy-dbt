@@ -1,0 +1,49 @@
+models:
+  - name: fct_orders
+    description: One row per order, with customer, province and item totals.
+    data_tests:
+      # cake sales can never be more than the whole order
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "celebration_cakes_amount <= items_amount"
+    columns:
+      - name: order_id
+        description: Unique ID of the order.
+        data_tests: [unique, not_null]
+      - name: order_name
+        description: Order number shown to the customer.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Customer row linked to this order. Null when the order has no customer.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: customer_email
+        description: Customer email, used to join to dim_customers.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: email
+      - name: ordered_at
+        description: Date and time the order was placed.
+        data_tests: [not_null]
+      - name: updated_date
+        description: Date the order was last changed. Used by the incremental filter.
+        data_tests: [not_null]
+      - name: item_quantity
+        description: Total number of items in the order.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: items_amount
+        description: Total value of the items, before shipping, discounts or tax.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
