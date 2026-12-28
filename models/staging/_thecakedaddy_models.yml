@@ -19,3 +19,6 @@ models:
 
   - name: stg_thecakedaddy_lineitems
     description: Order lines. One row per product line in an order.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
